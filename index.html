@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>وادي الراحة | تجربة الثلج في مصر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="loader">
+    <canvas id="loaderCanvas"></canvas>
+    <div class="loader-content">
+        <div class="loader-logo">❄</div>
+        <div class="loader-title">وادي الراحة</div>
+        <div class="loader-track">
+            <div class="loader-skier" id="loaderSkier">🎿</div>
+            <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        </div>
+        <div class="loader-text" id="loaderText">جارٍ تحميل التجربة...</div>
+    </div>
+</div>
+
+<!-- ثلج عالمي -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- مؤشر التقدم -->
+<div id="progressBar"><div id="progressFill"></div></div>
+
+<!-- الـ Navigation -->
+<nav id="navbar">
+    <a href="#hero" class="nav-logo">
+        <div class="logo-icon">❄</div>
+        <div>
+            <span class="logo-name">وادي الراحة</span>
+            <span class="logo-sub">للرياضات الشتوية</span>
+        </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">قصتنا</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#pricing">الأسعار</a></li>
+        <li><a href="#offers">العروض</a></li>
+        <li><a href="#game">العب</a></li>
+        <li><a href="#contact">تواصل</a></li>
+    </ul>
+    <div class="nav-actions">
+        <button class="sound-btn" id="soundToggle" title="الصوت">🔇</button>
+        <button class="nav-cta openBookingBtn">🎿 احجز الآن</button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- نافذة الحجز -->
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-header">
+            <div class="modal-ice-icon">🎿</div>
+            <h2>احجز مغامرتك</h2>
+            <p>أماكن محدودة — لا تفوّت الفرصة</p>
+            <div class="modal-urgency">
+                <span class="urgency-dot"></span>
+                <span id="viewersCount">٢٣ شخص</span> يشاهدون هذه الصفحة الآن
+            </div>
+        </div>
+        <form id="bookingForm">
+            <input type="text" placeholder="الاسم الكامل" required>
+            <input type="tel" placeholder="رقم الهاتف" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <select required>
+                <option value="">اختر الباقة</option>
+                <option value="basic">الباقة الأساسية — 2,500 ج.م</option>
+                <option value="premium">الباقة المميزة — 4,500 ج.م</option>
+                <option value="vip">الباقة VIP — 7,500 ج.م</option>
+            </select>
+            <input type="date" required>
+            <button type="submit" class="btn-submit">إرسال طلب الحجز 🏔️</button>
+        </form>
+        <p class="form-msg" id="formMsg"></p>
+    </div>
+</div>
+
+<!-- =========================
+     HERO — المرحلة ١
+========================= -->
+<section class="hero" id="hero">
+    <!-- طبقات البارالاكس -->
+    <div class="parallax-layer layer-sky" id="layerSky"></div>
+    <div class="parallax-layer layer-mountains" id="layerMountains">
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b1e3d"/>
+                    <stop offset="100%" stop-color="#1a3a6e"/>
+                </linearGradient>
+                <linearGradient id="mtnGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c8dff0"/>
+                    <stop offset="60%" stop-color="#9ab8d4"/>
+                    <stop offset="100%" stop-color="#5a7fa0"/>
+                </linearGradient>
+                <linearGradient id="mtnGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ddeeff"/>
+                    <stop offset="100%" stop-color="#6a8fb0"/>
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="600" fill="url(#skyGrad)"/>
+            <g opacity="0.6" fill="white">
+                <circle cx="100" cy="50" r="1.5"/><circle cx="240" cy="30" r="1"/><circle cx="380" cy="70" r="2"/>
+                <circle cx="550" cy="20" r="1.5"/><circle cx="700" cy="55" r="1"/><circle cx="900" cy="35" r="2"/>
+                <circle cx="1050" cy="60" r="1.5"/><circle cx="1200" cy="25" r="1"/><circle cx="1350" cy="45" r="2"/>
+                <circle cx="170" cy="90" r="1"/><circle cx="460" cy="85" r="1.5"/><circle cx="820" cy="75" r="1"/>
+                <circle cx="1100" cy="95" r="1.5"/><circle cx="1300" cy="80" r="1"/>
+            </g>
+            <circle cx="200" cy="80" r="28" fill="#e8f4ff" opacity="0.9"/>
+            <circle cx="208" cy="75" r="22" fill="#1a3a6e"/>
+            <polygon points="0,600 0,350 180,150 360,300 500,130 700,320 850,180 1000,290 1200,140 1440,280 1440,600" fill="url(#mtnGrad)" opacity="0.5"/>
+            <polygon points="0,600 0,420 100,280 250,380 400,220 580,360 720,200 900,340 1050,240 1200,310 1400,260 1440,280 1440,600" fill="url(#mtnGrad2)" opacity="0.75"/>
+            <polygon points="100,280 80,310 120,310" fill="white" opacity="0.9"/>
+            <polygon points="400,220 375,255 425,255" fill="white" opacity="0.9"/>
+            <polygon points="720,200 695,240 745,240" fill="white" opacity="0.9"/>
+            <polygon points="1050,240 1025,270 1075,270" fill="white" opacity="0.9"/>
+        </svg>
+    </div>
+    <div class="parallax-layer layer-snow-ground" id="layerGround">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e8f4ff"/>
+                    <stop offset="100%" stop-color="#c0d8f0"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,80 Q180,40 360,70 Q540,100 720,55 Q900,10 1080,65 Q1260,120 1440,50 L1440,200 L0,200 Z" fill="url(#groundGrad)"/>
+            <path d="M0,100 Q200,60 400,90 Q600,120 800,70 Q1000,20 1200,80 Q1350,120 1440,90 L1440,200 L0,200 Z" fill="white" opacity="0.7"/>
+        </svg>
+    </div>
+
+    <div class="hero-fog"></div>
+
+    <div class="hero-content" id="heroContent">
+        <div class="hero-badge" id="heroBadge">
+            <span class="badge-pulse"></span>
+            سانت كاترين • جنوب سيناء • 2600م
+        </div>
+        <h1 class="hero-title" id="heroTitle">
+            <span class="title-line">تجربة</span>
+            <span class="title-line gradient-text">الثلج</span>
+            <span class="title-line">في مصر</span>
+        </h1>
+        <p class="hero-sub">وجهة الرياضات الشتوية الأولى — حيث يلتقي جمال جبال سيناء بنقاء الثلج</p>
+        <div class="hero-cta-group">
+            <button class="btn-experience" id="startExperienceBtn">
+                <span class="btn-icon">▶</span>
+                ابدأ التجربة
+            </button>
+            <button class="btn-ghost openBookingBtn">احجز الآن 🎿</button>
+        </div>
+        <div class="hero-scroll-hint" id="scrollHint">
+            <div class="scroll-arrow">↓</div>
+            <span>اسحب للاستكشاف</span>
+        </div>
+    </div>
+
+    <div class="journey-indicator" id="journeyIndicator" style="display:none">
+        <div class="stage active" data-stage="1">١</div>
+        <div class="stage-line"></div>
+        <div class="stage" data-stage="2">٢</div>
+        <div class="stage-line"></div>
+        <div class="stage" data-stage="3">٣</div>
+        <div class="stage-line"></div>
+        <div class="stage" data-stage="4">٤</div>
+        <div class="stage-line"></div>
+        <div class="stage" data-stage="5">٥</div>
+    </div>
+</section>
+
+<!-- =========================
+     STATS BAR
+========================= -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-num" data-target="15">0</div>
+        <div class="stat-lbl">سنة خبرة</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num" data-target="50000" data-suffix="K+">0</div>
+        <div class="stat-lbl">زائر سعيد</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num" data-target="2600" data-suffix="م">0</div>
+        <div class="stat-lbl">ارتفاع فوق البحر</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num" data-target="12">0</div>
+        <div class="stat-lbl">نشاط مختلف</div>
+    </div>
+</div>
+
+<!-- =========================
+     CINEMATIC SECTION — المرحلة ٢
+========================= -->
+<section class="cinematic-section" id="cinematic">
+    <div class="cin-bg"></div>
+    <div class="cin-particles" id="cinParticles"></div>
+    <div class="cin-content">
+        <div class="cin-label">لحظة لا تُنسى</div>
+        <h2 class="cin-title">عندما تلمس الثلج<br><span>أول مرة</span></h2>
+        <p class="cin-desc">في قلب جبال سيناء، على ارتفاع يلامس السحاب، نصنع لك ذكريات تدوم عمراً. ليس مجرد رحلة — بل تحولٌ.</p>
+        <div class="cin-stats">
+            <div class="cin-stat">
+                <span class="cin-num">-١٠°</span>
+                <span class="cin-lbl">درجة الحرارة شتاءً</span>
+            </div>
+            <div class="cin-divider"></div>
+            <div class="cin-stat">
+                <span class="cin-num">٣٠٠+</span>
+                <span class="cin-lbl">يوم ثلج سنوياً</span>
+            </div>
+            <div class="cin-divider"></div>
+            <div class="cin-stat">
+                <span class="cin-num">#١</span>
+                <span class="cin-lbl">وجهة شتوية في مصر</span>
+            </div>
+        </div>
+    </div>
+    <div class="cin-scroll-reveal">
+        <div class="cin-tree">🌲</div>
+        <div class="cin-tree" style="animation-delay:0.4s">🌲</div>
+        <div class="cin-tree" style="animation-delay:0.8s">🌲</div>
+        <div class="cin-skier">⛷️</div>
+    </div>
+</section>
+
+<!-- =========================
+     ABOUT — قصتنا
+========================= -->
+<section id="about" class="section-about">
+    <div class="section-header reveal-up">
+        <div class="section-tag">🏔️ قصتنا</div>
+        <h2 class="section-title">مركز <span>وادي الراحة</span></h2>
+    </div>
+    <div class="about-grid">
+        <div class="about-visual reveal-right">
+            <div class="img-mosaic">
+                <div class="mosaic-card main-card">
+                    <img src="صور/resort.jpg" alt="وادي الراحة" loading="lazy" onerror="this.src='https://placehold.co/600x400/e8f4ff/0b1628?text=صورة+المنتجع'">
+                    <div class="card-label">المركز الرئيسي</div>
+                </div>
+                <div class="mosaic-side">
+                    <div class="mosaic-card small-card">
+                        <img src="صور/lobby.jpg" alt="الاستقبال" loading="lazy" onerror="this.src='https://placehold.co/300x200/e8f4ff/0b1628?text=صالة+الاستقبال'">
+                    </div>
+                    <div class="mosaic-card small-card">
+                        <img src="صور/equipment.jpg" alt="المعدات" loading="lazy" onerror="this.src='https://placehold.co/300x200/e8f4ff/0b1628?text=المعدات'">
+                    </div>
+                </div>
+            </div>
+            <div class="frost-badge">
+                <span>٢٠٠٩</span>
+                <small>تأسس</small>
+            </div>
+        </div>
+        <div class="about-text reveal-left">
+            <p class="about-lead">أول وجهة متخصصة في الرياضات الشتوية في مصر، في قلب جبال سانت كاترين.</p>
+            <p>نقدم تجربة فريدة من نوعها — حيث الثلج الطبيعي يلتقي بأحدث التقنيات، والمدربون المعتمدون يضمنون أمانك ومتعتك.</p>
+            <div class="about-stats">
+                <div class="a-stat"><span>١٥</span><small>مدرب معتمد</small></div>
+                <div class="a-stat"><span>٨</span><small>مضامير تزلج</small></div>
+                <div class="a-stat"><span>٢٤/٧</span><small>دعم فني</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     SERVICES — الخدمات
+========================= -->
+<section id="services" class="section-services">
+    <div class="section-header reveal-up">
+        <div class="section-tag">🏂 خدماتنا</div>
+        <h2 class="section-title">ما <span>نقدمه</span> لك</h2>
+        <p class="section-sub">أحدث المعدات وأفضل الخدمات لتجربة ممتعة وآمنة</p>
+    </div>
+    <div class="services-grid">
+        <div class="svc-card reveal-up" style="--delay:0s">
+            <div class="svc-glow"></div>
+            <div class="svc-icon">🎿</div>
+            <h3>تزلج على الثلج</h3>
+            <p>مضامير تزلج متعددة المستويات مع معدات احترافية ومدربين معتمدين</p>
+            <div class="svc-arrow">←</div>
+        </div>
+        <div class="svc-card reveal-up" style="--delay:0.1s">
+            <div class="svc-glow"></div>
+            <div class="svc-icon">🏂</div>
+            <h3>التزلج الحر</h3>
+            <p>مناطق مخصصة للتزلج الحر وألعاب الثلج للمبتدئين والمحترفين</p>
+            <div class="svc-arrow">←</div>
+        </div>
+        <div class="svc-card reveal-up" style="--delay:0.2s">
+            <div class="svc-glow"></div>
+            <div class="svc-icon">🚡</div>
+            <h3>التلفريك</h3>
+            <p>رحلة تلفريك خلابة تأخذك فوق القمم بإطلالات بانورامية لا تُنسى</p>
+            <div class="svc-arrow">←</div>
+        </div>
+        <div class="svc-card reveal-up" style="--delay:0.3s">
+            <div class="svc-glow"></div>
+            <div class="svc-icon">🎽</div>
+            <h3>تأجير المعدات</h3>
+            <p>أحدث الزلاجات والمعدات الاحترافية بأحجام تناسب جميع الأعمار</p>
+            <div class="svc-arrow">←</div>
+        </div>
+        <div class="svc-card reveal-up" style="--delay:0.4s">
+            <div class="svc-glow"></div>
+            <div class="svc-icon">♨️</div>
+            <h3>سبا وجاكوزي</h3>
+            <p>استرخِ بعد المغامرة في جلسات سبا فاخرة وجاكوزي دافئ</p>
+            <div class="svc-arrow">←</div>
+        </div>
+        <div class="svc-card reveal-up" style="--delay:0.5s">
+            <div class="svc-glow"></div>
+            <div class="svc-icon">🍽️</div>
+            <h3>مطعم الجبل</h3>
+            <p>مطعم بإطلالة ساحرة يقدم أشهى الأطباق في أجواء شتوية دافئة</p>
+            <div class="svc-arrow">←</div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     GALLERY — الصور
+========================= -->
+<section id="gallery" class="section-gallery">
+    <div class="section-header reveal-up">
+        <div class="section-tag">📸 معرض الصور</div>
+        <h2 class="section-title">سيناء من <span>قلب الثلج</span></h2>
+    </div>
+    <div class="gallery-masonry">
+        <div class="gal-item tall reveal-up">
+            <img src="صور/resort.jpg" alt="مركز وادي الراحة" loading="lazy" onerror="this.src='https://placehold.co/600x800/e8f4ff/0b1628?text=المنتجع'">
+            <div class="gal-overlay">
+                <span class="gal-title">مركز وادي الراحة</span>
+                <span class="gal-sub">المبنى الرئيسي</span>
+            </div>
+            <div class="gal-frost"></div>
+        </div>
+        <div class="gal-item reveal-up" style="--delay:0.1s">
+            <img src="صور/lobby.jpg" alt="الاستقبال" loading="lazy" onerror="this.src='https://placehold.co/400x300/e8f4ff/0b1628?text=الاستقبال'">
+            <div class="gal-overlay"><span class="gal-title">الاستقبال الفاخر</span></div>
+            <div class="gal-frost"></div>
+        </div>
+        <div class="gal-item reveal-up" style="--delay:0.2s">
+            <img src="صور/simulator.jpg" alt="محاكي التزلج" loading="lazy" onerror="this.src='https://placehold.co/400x300/e8f4ff/0b1628?text=محاكي+التزلج'">
+            <div class="gal-overlay"><span class="gal-title">محاكي التزلج</span></div>
+            <div class="gal-frost"></div>
+        </div>
+        <div class="gal-item wide reveal-up" style="--delay:0.3s">
+            <img src="صور/snowgun.jpg" alt="مدفع الثلج" loading="lazy" onerror="this.src='https://placehold.co/800x300/e8f4ff/0b1628?text=مدفع+الثلج'">
+            <div class="gal-overlay"><span class="gal-title">تقنية الثلج الصناعي</span></div>
+            <div class="gal-frost"></div>
+        </div>
+        <div class="gal-item reveal-up" style="--delay:0.4s">
+            <img src="صور/equipment.jpg" alt="المعدات" loading="lazy" onerror="this.src='https://placehold.co/400x300/e8f4ff/0b1628?text=المعدات'">
+            <div class="gal-overlay"><span class="gal-title">معدات احترافية</span></div>
+            <div class="gal-frost"></div>
+        </div>
+        <div class="gal-item reveal-up" style="--delay:0.5s">
+            <img src="صور/locker.jpg" alt="غرف التبديل" loading="lazy" onerror="this.src='https://placehold.co/400x300/e8f4ff/0b1628?text=غرف+التبديل'">
+            <div class="gal-overlay"><span class="gal-title">غرف التبديل الفاخرة</span></div>
+            <div class="gal-frost"></div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     PRICING — الأسعار
+========================= -->
+<section id="pricing" class="section-pricing">
+    <div class="section-header reveal-up">
+        <div class="section-tag">💎 الباقات</div>
+        <h2 class="section-title">اختر <span>تجربتك</span></h2>
+        <p class="section-sub">باقات مصممة لكل مستوى من المغامرة</p>
+    </div>
+    <div class="pricing-grid">
+        <div class="price-card reveal-up">
+            <div class="price-header">
+                <div class="price-icon-wrap">🎿</div>
+                <h3>الباقة الأساسية</h3>
+                <p>تزلج + معدات</p>
+            </div>
+            <div class="price-amount">2,500 <span>ج.م</span></div>
+            <ul class="price-includes">
+                <li>✓ تذكرة تزلج ليوم كامل</li>
+                <li>✓ استئجار زلاجات وعصي</li>
+                <li>✓ خوذة مجانية</li>
+            </ul>
+            <button class="btn-ice openBookingBtn">احجز الآن</button>
+        </div>
+        <div class="price-card featured reveal-up" style="--delay:0.1s">
+            <div class="price-badge">الأكثر طلباً</div>
+            <div class="price-header">
+                <div class="price-icon-wrap">🏂</div>
+                <h3>الباقة المميزة</h3>
+                <p>تزلج + تلفريك</p>
+            </div>
+            <div class="price-amount">4,500 <span>ج.م</span></div>
+            <ul class="price-includes">
+                <li>✓ تذكرة تزلج ليوم كامل</li>
+                <li>✓ رحلة تلفريك ذهاب وعودة</li>
+                <li>✓ معدات احترافية</li>
+                <li>✓ مدرب لمدة ساعة</li>
+            </ul>
+            <button class="btn-ice openBookingBtn">احجز الآن</button>
+        </div>
+        <div class="price-card vip reveal-up" style="--delay:0.2s">
+            <div class="price-badge vip-badge">VIP</div>
+            <div class="price-header">
+                <div class="price-icon-wrap">♨️</div>
+                <h3>باقة VIP الشاملة</h3>
+                <p>تزلج + تلفريك + سبا</p>
+            </div>
+            <div class="price-amount">7,500 <span>ج.م</span></div>
+            <ul class="price-includes">
+                <li>✓ تزلج غير محدود</li>
+                <li>✓ تلفريك خاص</li>
+                <li>✓ جلسة سبا وجاكوزي</li>
+                <li>✓ وجبة غداء فاخرة</li>
+                <li>✓ مدرب خاص ٣ ساعات</li>
+            </ul>
+            <button class="btn-ice openBookingBtn">احجز الآن</button>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     OFFERS — العروض
+========================= -->
+<section id="offers" class="section-offers">
+    <div class="section-header reveal-up">
+        <div class="section-tag">🔥 عروض حصرية</div>
+        <h2 class="section-title">لا تفوّت <span>الفرص</span></h2>
+        <div class="offers-countdown" id="offersCountdown">
+            ينتهي العرض خلال: <span id="countdownTimer">--:--:--</span>
+        </div>
+    </div>
+    <div class="offers-grid">
+        <div class="offer-card reveal-up">
+            <div class="offer-glow"></div>
+            <div class="offer-pct">٢٠٪</div>
+            <h3>خصم الحجز المبكر</h3>
+            <p>احجز قبل ٣٠ يومًا واحصل على خصم ٢٠٪</p>
+            <button class="offer-btn openBookingBtn">استفد الآن</button>
+        </div>
+        <div class="offer-card reveal-up" style="--delay:0.1s">
+            <div class="offer-glow"></div>
+            <div class="offer-pct">عائلة</div>
+            <h3>خصم ١٥٪ للمجموعات</h3>
+            <p>للعائلات والمجموعات التي تزيد عن ٤ أفراد</p>
+            <button class="offer-btn openBookingBtn">استفسر الآن</button>
+        </div>
+        <div class="offer-card reveal-up" style="--delay:0.2s">
+            <div class="offer-glow"></div>
+            <div class="offer-pct">هدية</div>
+            <h3>تصوير احترافي مجاني</h3>
+            <p>مع كل حجز لباقة VIP، جلسة تصوير مجانية</p>
+            <button class="offer-btn openBookingBtn">احجز الآن</button>
+        </div>
+        <div class="offer-card gold-offer reveal-up" style="--delay:0.3s">
+            <div class="offer-glow"></div>
+            <div class="offer-pct">مغامرة</div>
+            <h3>تزلج + تلفريك + سبا</h3>
+            <p>باقة شاملة بسعر ٥,٩٩٩ بدلاً من ٧,٥٠٠ ج.م</p>
+            <button class="offer-btn openBookingBtn">اطلب العرض</button>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     TESTIMONIALS — شهادات
+========================= -->
+<section class="section-testimonials">
+    <div class="section-header reveal-up">
+        <div class="section-tag">⭐ آراء الزوار</div>
+        <h2 class="section-title">ماذا <span>قالوا</span> عنا</h2>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>"تجربة لا تُنسى! أول مرة أشوف ثلج في مصر وكانت مذهلة. المدربين محترفين جداً والمنظر خيالي."</p>
+            <div class="t-author">
+                <div class="t-avatar">م</div>
+                <div><strong>محمد السيد</strong><small>القاهرة</small></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>"أخذنا الأولاد وكانوا في غاية السعادة. الباقة العائلية ممتازة والسعر مناسب. هنيجي تاني بالتأكيد!"</p>
+            <div class="t-author">
+                <div class="t-avatar">س</div>
+                <div><strong>سارة خالد</strong><small>الإسكندرية</small></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>"باقة VIP تستحق كل قرش. الجاكوزي بعد التزلج كان تجربة مختلفة تماماً. أنصح الجميع!"</p>
+            <div class="t-author">
+                <div class="t-avatar">أ</div>
+                <div><strong>أحمد المنصور</strong><small>الجيزة</small></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★☆</div>
+            <p>"المكان جميل جداً والخدمة ممتازة. التلفريك كان أجمل جزء في الرحلة. صور خرافية!"</p>
+            <div class="t-author">
+                <div class="t-avatar">ن</div>
+                <div><strong>نور الهدى</strong><small>المنصورة</small></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>"جيت مع أصحابي وكانت تجربة مختلفة عن أي حاجة عملناها قبل كده. ثلج حقيقي في مصر!"</p>
+            <div class="t-author">
+                <div class="t-avatar">ع</div>
+                <div><strong>عمر فاروق</strong><small>طنطا</small></div>
+            </div>
+        </div>
+    </div>
+    <div class="t-controls">
+        <button class="t-btn" id="tPrev">←</button>
+        <button class="t-btn" id="tNext">→</button>
+    </div>
+</section>
+
+<!-- =========================
+     GAME — اللعبة
+========================= -->
+<section id="game" class="section-game">
+    <div class="game-bg"></div>
+    <div class="section-header reveal-up">
+        <div class="section-tag">🎮 تحدّ نفسك</div>
+        <h2 class="section-title">انزلق على <span>قمم الجبال</span></h2>
+        <p class="section-sub">اجمع النقاط وافتح مكافآت حصرية! 🏆</p>
+    </div>
+
+    <div class="game-levels reveal-up">
+        <button class="level-btn active" data-level="easy">🟢 سهل</button>
+        <button class="level-btn" data-level="medium">🟡 متوسط</button>
+        <button class="level-btn" data-level="hard">🔴 صعب</button>
+    </div>
+
+    <div class="game-frame reveal-up">
+        <div class="game-hud">
+            <div class="hud-item">
+                <div class="hud-label">النقاط</div>
+                <div class="hud-val" id="scoreDisplay">0</div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">المسافة</div>
+                <div class="hud-val" id="distDisplay">0م</div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">أعلى نقطة</div>
+                <div class="hud-val" id="highScoreDisplay">0</div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">المستوى</div>
+                <div class="hud-val" id="levelDisplay">١</div>
+            </div>
+        </div>
+
+        <div class="game-progress-wrap">
+            <div class="game-progress-track">
+                <div class="game-progress-fill" id="gameProgressFill"></div>
+                <div class="game-progress-label" id="gameProgressLabel">افتح المستوى التالي عند ٥٠٠ نقطة</div>
+            </div>
+        </div>
+
+        <canvas id="skiCanvas"></canvas>
+
+        <div class="achievement-toast" id="achievementToast"></div>
+
+        <div class="game-controls">
+            <button id="skiLeft" class="ctrl-btn">◀ يسار</button>
+            <button id="skiUp" class="ctrl-btn">▲ قفز</button>
+            <button id="skiRight" class="ctrl-btn">يمين ▶</button>
+        </div>
+
+        <div class="game-hints">
+            <span class="hint-chip">⌨️ أسهم لوحة المفاتيح</span>
+            <span class="hint-chip">🌲 تجنب العقبات</span>
+            <span class="hint-chip">🚩 مر من البوابات</span>
+            <span class="hint-chip">⬆️ اقفز للتخطي</span>
+        </div>
+    </div>
+
+    <div class="game-reward" id="gameReward" style="display:none">
+        <div class="reward-content">
+            <div class="reward-icon">🏆</div>
+            <h3 id="rewardTitle">إنجاز رائع!</h3>
+            <p id="rewardDesc">لقد فتحت عرضاً حصرياً!</p>
+            <button class="btn-ice openBookingBtn" id="rewardBtn">استخدم المكافأة 🎁</button>
+            <button class="reward-close" id="rewardClose">✕</button>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     CTA — الحجز السريع
+========================= -->
+<section id="cta" class="section-cta">
+    <div class="cta-particles" id="ctaParticles"></div>
+    <div class="cta-content reveal-up">
+        <div class="cta-icon">🏔️</div>
+        <h2>جاهز للمغامرة؟</h2>
+        <p>احجز الآن واستمتع بتجربة ثلجية لا تُنسى في وادي الراحة</p>
+        <div class="cta-social-proof">
+            <div class="avatar-stack">
+                <div class="av">م</div><div class="av">س</div><div class="av">أ</div><div class="av">ن</div>
+            </div>
+            <span>+١٢٠ شخص حجزوا هذا الشهر</span>
+        </div>
+        <div class="cta-btns">
+            <button class="btn-ice openBookingBtn">🎿 احجز الآن</button>
+            <a href="#contact" class="btn-ghost">📞 تواصل معنا</a>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     CONTACT
+========================= -->
+<section id="contact" class="section-contact">
+    <div class="section-header reveal-up">
+        <div class="section-tag">📞 تواصل معنا</div>
+        <h2 class="section-title">كن على <span>تواصل</span></h2>
+    </div>
+    <div class="contact-grid">
+        <a href="tel:+20123456789" class="contact-card reveal-up">
+            <div class="contact-icon">📞</div>
+            <h4>اتصل بنا</h4>
+            <p>+20 123 456 789</p>
+        </a>
+        <a href="https://wa.me/20123456789" target="_blank" class="contact-card reveal-up" style="--delay:0.1s">
+            <div class="contact-icon">💬</div>
+            <h4>واتساب</h4>
+            <p>+20 123 456 789</p>
+        </a>
+        <a href="mailto:info@wadi-alraha.com" class="contact-card reveal-up" style="--delay:0.2s">
+            <div class="contact-icon">✉️</div>
+            <h4>البريد الإلكتروني</h4>
+            <p>info@wadi-alraha.com</p>
+        </a>
+        <div class="contact-card reveal-up" id="mapToggle" style="--delay:0.3s; cursor:pointer">
+            <div class="contact-icon">📍</div>
+            <h4>الموقع</h4>
+            <p>سانت كاترين، جنوب سيناء</p>
+        </div>
+    </div>
+    <div id="mapContainer" style="display:none; margin-top:20px; border-radius:20px; overflow:hidden">
+        <iframe width="100%" height="300" frameborder="0" src="https://www.openstreetmap.org/export/embed.html?bbox=33.97%2C28.55%2C33.98%2C28.56&layer=mapnik&marker=28.555%2C33.975" style="border:0"></iframe>
+    </div>
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">❄ وادي الراحة</div>
+            <p>وجهة الرياضات الشتوية الأولى في مصر، حيث الطبيعة والثلج والمغامرة.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link" id="facebookLink">ف</a>
+                <a href="#" class="social-link" id="instagramLink">إن</a>
+                <a href="#" class="social-link" id="twitterLink">تو</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <ul>
+                <li><a href="#about">قصتنا</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#pricing">الأسعار</a></li>
+                <li><a href="#offers">العروض</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>الخدمات</h4>
+            <ul>
+                <li><a href="#services">تزلج على الثلج</a></li>
+                <li><a href="#services">التلفريك</a></li>
+                <li><a href="#services">السبا</a></li>
+                <li><a href="#game">لعبة التزلج</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> مركز وادي الراحة للرياضات الشتوية. جميع الحقوق محفوظة.</p>
+        <p>تصميم وتطوير بإتقان 🎿</p>
+    </div>
+</footer>
+
+<!-- المساعد الذكي -->
+<div class="ai-guide" id="aiGuide">
+    <div class="guide-bubble" id="guideBubble">
+        <div class="guide-avatar">❄</div>
+        <div class="guide-msg" id="guideMsg">مرحباً! جاهز لتجربة الثلج؟</div>
+        <button class="guide-close" id="guideClose">✕</button>
+    </div>
+    <div class="guide-toggle" id="guideToggle">❄</div>
+</div>
+
+<!-- Toast Notifications -->
+<div id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
